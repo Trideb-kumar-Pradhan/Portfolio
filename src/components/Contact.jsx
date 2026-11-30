@@ -1,15 +1,21 @@
 import { useInView } from '../hooks/useInView'
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa'
 
 const EMAIL = 'tridebkumarp@gmail.com'
+const PHONE = '+91 7750824225'
 const LINKEDIN = 'https://www.linkedin.com/in/trideb-kumar-pradhan-619663231'
-const GITHUB = '#'
+const GITHUB = 'https://github.com/Trideb-kumar-Pradhan'
 
 const CONTACT_LINKS = [
   {
     icon: FaEnvelope,
     label: EMAIL,
     href: `mailto:${EMAIL}`,
+  },
+  {
+    icon: FaPhone,
+    label: PHONE,
+    href: 'tel:+917750824225',
   },
   {
     icon: FaLinkedin,
@@ -34,22 +40,23 @@ export default function Contact() {
         ref={ref}
         className={`section-container parent-visible max-w-2xl ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
       >
-        <div className="mb-5 flex items-center gap-4">
-          <h2 className="shrink-0 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Get in Touch
-          </h2>
-          <span
-            className={`contact-title-line h-[3px] flex-1 max-w-[140px] rounded-full ${isVisible ? 'line-visible' : ''}`}
-            aria-hidden="true"
-          />
-        </div>
+        <h2 className="section-title mb-5">Get in Touch</h2>
 
         <p
           className="stagger-child mb-8 max-w-xl text-base leading-relaxed text-slate-400"
           style={{ animationDelay: '0.06s' }}
         >
-          I&apos;m open to opportunities where I can work on challenging full-stack
-          problems and build impactful products. Feel free to reach out.
+          Open to <strong className="font-semibold text-white">Full-Stack / SDE</strong> roles.
+          If you want someone who owns delivery end-to-end and ships real products — like{' '}
+          <a
+            href="https://www.swageazy.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-sky-400 hover:text-sky-300"
+          >
+            swageazy.com
+          </a>
+          {' '}— let&apos;s talk.
         </p>
 
         <ul className="flex flex-col gap-3">
@@ -75,7 +82,7 @@ export default function Contact() {
           href="/Trideb_Kumar_Pradhan_Resume.pdf"
           download
           className="btn-resume stagger-child mt-6 inline-flex rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
-          style={{ animationDelay: '0.32s' }}
+          style={{ animationDelay: '0.38s' }}
         >
           Download Resume (PDF)
         </a>

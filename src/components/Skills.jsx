@@ -29,8 +29,7 @@ export default function Skills() {
         className={`section-container parent-visible ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
       >
         <SectionHeading
-          label="Skills"
-          title="Technical toolkit"
+          title="Technical Skills"
           subtitle="Technologies I use day-to-day on production codebases."
         />
 

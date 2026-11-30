@@ -30,8 +30,7 @@ export default function About() {
         className={`section-container parent-visible ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
       >
         <SectionHeading
-          label="About"
-          title="Who I am"
+          title="About"
           subtitle="A developer who cares about clarity, reliability, and shipping work that holds up in production."
         />
 

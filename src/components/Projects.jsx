@@ -1,88 +1,111 @@
 import { useInView } from '../hooks/useInView'
 import SectionHeading from './SectionHeading'
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
 
 const PROJECTS = [
   {
-    title: 'QKART',
-    subtitle: 'E-Commerce Platform',
+    title: 'Swayy — getswayy.com',
+    badge: 'Live Product',
+    tech: 'Next.js, TypeScript, Node.js, Express, MySQL, React Query',
     description:
-      'Full-stack store with search, cart, JWT auth, order tracking, and REST APIs.',
+      'Consumer brand storefront for premium carry gear. Owned the full stack — Next.js frontend and Node/Express/MySQL backend — through production.',
     highlights: [
-      'Auth, cart & checkout flows',
-      'REST APIs for catalog and orders',
-      'Material UI + Jest',
+      'Storefront: auth, catalog, cart/checkout, orders, and profile.',
+      'Backend: catalog admin APIs, variants, audit logs, and order emails.',
     ],
-    tech: ['React', 'Node.js', 'MongoDB', 'MUI', 'JWT'],
-    github: '#',
-    demo: '#',
+    live: 'https://getswayy.com',
+  },
+  {
+    title: 'Swagstore Platform',
+    badge: 'Production',
+    tech: 'Angular, Node.js, MySQL, REST APIs',
+    description:
+      'Self-serve branded store builder for Swageazy enterprise clients — separate from Swayy. Clients set up, brand, stock, and publish without engineering support.',
+    highlights: [
+      'Setup flow: Store Info → Branding → Catalog → Live Preview/Publish.',
+      'End-to-end ownership across UI and API integrations.',
+    ],
+  },
+  {
+    title: 'Vendor Portal',
+    badge: 'Production',
+    tech: 'React, TypeScript, Material UI, Vite',
+    description:
+      'Vendor operations portal where suppliers sign in, track purchase orders and invoices, review payments, and manage their company profile.',
+    highlights: [
+      'OTP and Google sign-in, with protected routes and cookie-based sessions.',
+      'Searchable purchase orders and invoices, plus invoice upload and profile flows.',
+    ],
+  },
+  {
+    title: 'Inventory Dashboard',
+    badge: 'Production',
+    tech: 'React, Node.js, MySQL',
+    description:
+      'Inventory dashboard revamp for Swageazy ops teams — cleaner UI, reusable components, and snappier rendering.',
+    highlights: [
+      'UI and logic cleanup for smoother day-to-day ops workflows.',
+      'Reusable components adopted across modules.',
+    ],
+  },
+  {
+    title: 'QKART',
+    badge: 'Full-Stack',
+    tech: 'React, Node.js, Express, MongoDB, MUI',
+    description: 'E-commerce app with authentication, cart, checkout, and order tracking.',
+    highlights: [
+      'Auth, cart, and checkout flows.',
+      'REST APIs for catalog and orders.',
+    ],
   },
   {
     title: 'Vehicle Access Control',
-    subtitle: 'QR Security System',
+    badge: 'Full-Stack',
+    tech: 'React, Node.js, MongoDB',
     description:
-      'QR vehicle registration, scanning, and movement frequency controls.',
+      'QR vehicle registration and scanning, with movement frequency controls for gate access.',
     highlights: [
-      'QR gate authentication',
-      'Access logging & admin views',
-      'Movement frequency rules',
+      'QR gate authentication with access logging and admin views.',
+      'Movement frequency rules for controlled entry.',
     ],
-    tech: ['React', 'Node.js', 'MongoDB', 'QRCode.react'],
-    github: '#',
-    demo: '#',
+    live: 'https://vscan-mu.vercel.app/',
   },
 ]
 
-function ProjectCard({ project, index, delay }) {
+function ProjectCard({ project, delay }) {
   return (
     <article
-      className="glass-card stagger-child flex flex-col overflow-hidden !p-0"
+      className="glass-card stagger-child flex flex-col p-6 md:p-7"
       style={{ animationDelay: delay }}
     >
-      <header className="project-card-header">
-        <span className="project-card-index font-mono" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <p className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.14em] text-sky-400/90">
-          {project.subtitle}
-        </p>
-        <h3 className="mt-1.5 text-xl font-bold tracking-tight text-white md:text-[1.35rem]">
-          {project.title}
-        </h3>
-      </header>
-
-      <div className="p-6 md:p-7">
-        <p className="text-sm leading-relaxed text-slate-400">{project.description}</p>
-
-        <ul className="mt-4 space-y-2">
-          {project.highlights.map((h) => (
-            <li key={h} className="flex gap-3 text-sm leading-relaxed text-slate-400">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-sky-500" />
-              {h}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="font-mono rounded border border-slate-800 bg-slate-900/80 px-2 py-0.5 text-xs text-slate-400"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-6 flex gap-3 border-t border-slate-800 pt-5">
-          <a href={project.github} className="btn btn-outline !py-2 !px-4 text-sm">
-            <FaGithub size={14} /> Code
-          </a>
-          <a href={project.demo} className="btn btn-primary !py-2 !px-4 text-sm">
-            <FaExternalLinkAlt size={12} /> Live Demo
-          </a>
-        </div>
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="text-lg font-bold tracking-tight text-white md:text-xl">{project.title}</h3>
+        <span className="project-badge shrink-0">{project.badge}</span>
       </div>
+
+      <p className="mt-3 text-sm font-medium text-sky-400">{project.tech}</p>
+      <p className="mt-3 text-sm leading-relaxed text-slate-400">{project.description}</p>
+
+      <ul className="mt-4 space-y-2">
+        {project.highlights.map((item) => (
+          <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      {project.live && (
+        <div className="mt-5">
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md border border-slate-600 bg-slate-800/80 px-4 py-1.5 text-sm text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+          >
+            Live
+          </a>
+        </div>
+      )}
     </article>
   )
 }
@@ -97,14 +120,13 @@ export default function Projects() {
         className={`section-container parent-visible ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
       >
         <SectionHeading
-          label="Projects"
-          title="Selected work"
+          title="Projects"
           subtitle="End-to-end builds that reflect how I approach real product problems."
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} delay={`${0.08 + i * 0.1}s`} />
+        <div className="grid gap-5 lg:grid-cols-2">
+          {PROJECTS.map((project, i) => (
+            <ProjectCard key={project.title} project={project} delay={`${0.08 + i * 0.08}s`} />
           ))}
         </div>
       </div>

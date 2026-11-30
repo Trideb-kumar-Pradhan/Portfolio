@@ -41,8 +41,7 @@ export default function Experience() {
         className={`section-container parent-visible ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
       >
         <SectionHeading
-          label="Experience"
-          title="Work history"
+          title="Work Experience"
           subtitle="Roles where I owned features from frontend through API and database."
         />
 

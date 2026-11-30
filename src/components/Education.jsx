@@ -29,8 +29,7 @@ export default function Education() {
         className={`section-container parent-visible ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
       >
         <SectionHeading
-          label="Education"
-          title="Academic background"
+          title="Education"
           subtitle="Formal training complemented by intensive full-stack certification."
         />
 

@@ -9,9 +9,7 @@ export default function SectionHeading({ label, title, subtitle }) {
       className={`mb-8 md:mb-10 ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
     >
       {label && <p className="section-label mb-3">{label}</p>}
-      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-        {title}
-      </h2>
+      <h2 className="section-title">{title}</h2>
       {subtitle && (
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
           {subtitle}
